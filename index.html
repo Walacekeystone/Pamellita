@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Pamellita 💜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Partículas fofas -->
+  <div id="particles"></div>
+
+  <!-- Tela de boas-vindas -->
+  <div class="welcome" id="welcome">
+    <h1>Para você 💜</h1>
+    <p>E cá está, um presentinho para você?</p>
+    <p>Mas antes, preciso ter certeza que você é a pessoa certa.</p>
+    <div class="input-container">
+      <input type="text" id="nameInput" placeholder="Seu nome..." />
+      <button onclick="startStory()">Começar</button>
+    </div>
+  </div>
+
+  <!-- Parte 1: Livro -->
+ <audio id="backgroundMusic" src="Musica.mp3" preload="auto" loop></audio>
+
+
+  <div class="book" id="book" style="display: none;">
+    <div class="page" id="page">
+      <div class="content" id="content">
+        <img src="For-you.png" alt="Snoopy-Flor" class="sua-classe" />
+        <img src="Stitch-vergonha.png" alt="Vergonha" class="sua-classe" />
+        <img src="Stitch-curioso.png" alt="Curioso" class="sua-classe" />
+        <img src="Stitch-encantado.png" alt="Encantado" class="sua-classe" />
+        <img src="Pernalonga-estiloso.png" alt="Pernalonga" class="sua-classe" />
+        <img src="Snoopy-questionando.png" alt="Questionando" class="sua-classe" />
+        <img src="Snoopy-abatido-transparente.png" alt="Abatido" class="sua-classe" />
+        <img src="Snoopy-deitado.png" alt="Deitado" class="sua-classe" />
+        <img src="Deixa-pra-la.png" alt="Deixa pra lá" class="sua-classe" />
+        <img src="Hi-hello-Kitty1.png" alt="hello Kitty" class="sua-classe" />
+        <img src="Snoopy-hello-Kitty.png" alt="Hello Kitty" class="sua-classe" />
+      </div>
+      <div id="navigation">
+  <button class="back-button" onclick="previousPage()">⬅️  Voltar</button>
+  <button class="next-button" onclick="nextPage()">Próxima➡️</button>
+  <button id="finalButton" style="display: none;">Final</button>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Parte 2: Carta final -->
+  <div class="final-text" id="finalText" style="display: none; flex-direction: column; align-items: center; text-align: center;">
+    <h2>Uma coisa que eu queria muito te dizer...</h2>
+    <div class="letter" id="letterContent">
+      <!-- Conteúdo da carta será inserido pelo JavaScript -->
+    </div>
+
+    <!-- Botão opcional para mostrar conteúdo extra -->
+    <button id="finalButton" class="final-button" onclick="mostrarCanva()">Ver mensagem final 💌</button>
+
+    <!-- Conteúdo adicional escondido até clicar -->
+    <div id="finalContent" style="display: none; margin-top: 2em;">
+      <div style="position: relative; width: 100%; height: 0; padding-top: 48.2412%; padding-bottom: 0; box-shadow: 0 2px 8px rgba(63,69,81,0.16); border-radius: 8px; overflow: hidden;">
+        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none;"
+          src="https://www.canva.com/design/DAGpuZ-nzeM/bzgq5Gujo5Skacg5HrmfIg/view?embed" allowfullscreen></iframe>
+      </div>
+      <a href="https://www.canva.com/design/DAGpuZ-nzeM/bzgq5Gujo5Skacg5HrmfIg/view?utm_content=DAGpuZ-nzeM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
+         target="_blank" rel="noopener" style="font-size: 14px; margin-top: 8px; display: inline-block;">
+        --------------------------------------------------------
+      </a>
+    </div>
+
+    <button class="restart-button" style="margin-top: 20px;" onclick="restartBook()">Recomeçar</button>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    function mostrarCanva() {
+      document.getElementById("finalContent").style.display = "block";
+      document.getElementById("finalButton").style.display = "none";
+    }
+  </script>
+</body>
+</html>

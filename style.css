@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+    overflow: hidden;
+    background-color: #1a002b;
+    color: white;
+}
+
+/* Tela de Boas-vindas */
+#welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+input {
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 25px;
+    border: 2px solid #a855f7;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+input:focus {
+    border-color: #d946ef;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Botões Gerais */
+button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* Botão Voltar */
+.back-button {
+    background-color: #6b21a8;
+    color: white;
+}
+
+.back-button:hover {
+    background-color: #7e22ce;
+}
+
+/* Botão Próxima */
+.next-button {
+    background-color: #a855f7;
+    color: white;
+}
+
+.next-button:hover {
+    background-color: #9333ea;
+}
+
+/* Botão Final */
+.final-button {
+    background-color: #8a2be2;
+    color: white;
+}
+
+.final-button:hover {
+    background-color: #5e1d9b;
+}
+
+/* Livro */
+.book {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Página */
+.page {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 3px solid #a855f7;
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    height: 80%;
+    box-shadow: 0 0 20px #a855f7;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Conteúdo da Página */
+.content {
+    flex-grow: 1;
+    overflow-y: auto;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 60px; /* espaço reservado para os botões */
+}
+
+/* Container dos botões de navegação fixados no fundo da página */
+#navigation {
+    position: absolute;
+    bottom: 20px;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* Os botões já estilizados com suas classes .back-button, .next-button, .final-button */
+
+/* Parte Final - Texto Corrido */
+.final-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 40px;
+}
+
+.final-text h2 {
+    margin-bottom: 20px;
+}
+
+.letter {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 3px solid #a855f7;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 800px;
+    box-shadow: 0 0 20px #a855f7;
+    text-align: left;
+    max-height: 70vh;
+    overflow-y: auto;
+    line-height: 1.7;
+    font-size: 18px;
+}
+
+/* Partículas */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(#3b0764, #1a002b);
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    opacity: 0.8;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Caixa de texto para carta */
+.letter-box {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    max-width: 700px;
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Botões da parte final */
+.final-button {
+    margin-top: 20px;
+}
+
+.restart-button {
+    padding: 10px 20px;
+    background-color: #ccc;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.restart-button:hover {
+    background-color: #bbb;
+}
