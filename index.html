@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Para Pamellita 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,7 +24,7 @@
     <p>Mas antes, preciso ter certeza que você é a pessoa certa.</p>
     <div class="input-container">
       <input type="text" id="nameInput" placeholder="Seu nome..." />
-      <button onclick="startStory()">Começar</button>
+      <button id="startBtn" type="button">Começar</button>
     </div>
   </div>
 
@@ -42,9 +48,9 @@
         <img src="Snoopy-hello-Kitty.png" alt="Hello Kitty" class="sua-classe" />
       </div>
       <div id="navigation">
-  <button class="back-button" onclick="previousPage()">⬅️  Voltar</button>
-  <button class="next-button" onclick="nextPage()">Próxima➡️</button>
-  <button id="finalButton" style="display: none;">Final</button>
+  <button class="back-button" type="button">⬅️  Voltar</button>
+  <button class="next-button" type="button">Próxima➡️</button>
+  <button id="finalPageButton" class="final-button" type="button" style="display: none;">Final</button>
 </div>
 
     </div>
@@ -58,7 +64,7 @@
     </div>
 
     <!-- Botão opcional para mostrar conteúdo extra -->
-    <button id="finalButton" class="final-button" onclick="mostrarCanva()">Ver mensagem final 💌</button>
+    <button id="finalMessageButton" class="final-button" type="button">Ver mensagem final 💌</button>
 
     <!-- Conteúdo adicional escondido até clicar -->
     <div id="finalContent" style="display: none; margin-top: 2em;">
@@ -77,11 +83,5 @@
 
   <script src="script.js"></script>
 
-  <script>
-    function mostrarCanva() {
-      document.getElementById("finalContent").style.display = "block";
-      document.getElementById("finalButton").style.display = "none";
-    }
-  </script>
 </body>
 </html>

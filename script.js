@@ -4,6 +4,14 @@ const content = document.getElementById("content");
 const finalText = document.getElementById("finalText");
 const letterContent = document.getElementById("letterContent");
 const nameInput = document.getElementById("nameInput");
+const navigation = document.getElementById("navigation");
+const startButton = document.getElementById("startBtn");
+const backButton = document.querySelector(".back-button");
+const nextButton = document.querySelector(".next-button");
+const finalPageButton = document.getElementById("finalPageButton");
+const finalMessageButton = document.getElementById("finalMessageButton");
+const finalContent = document.getElementById("finalContent");
+const particles = document.getElementById("particles");
 
 let userName = "";
 let currentPage = 0;
@@ -114,7 +122,7 @@ function fadeInMusic(audioElement, duration = 4000) {
 }
 
 function startStory() {
-  const userName = nameInput.value.trim();
+  userName = nameInput.value.trim();
 
   if (userName.toLowerCase() !== "pâmella" && userName.toLowerCase() !== "pamellita") {
     alert("Ops, só a Pâmella pode continuar.");
@@ -124,7 +132,7 @@ function startStory() {
 
   welcome.style.display = "none";
   book.style.display = "flex";
-  document.getElementById("navigation").style.display = "flex";
+  navigation.style.display = "flex";
 
   currentPage = 0;
   showPage(currentPage);
@@ -145,26 +153,22 @@ function showPage(pageIndex) {
 
   content.innerHTML = pages[pageIndex];
 
-  const backButton = document.querySelector(".back-button");
-  const nextButton = document.querySelector(".next-button");
-  const finalButton = document.getElementById("finalButton");
-
   backButton.style.display = pageIndex === 0 ? "none" : "inline-block";
 
   if (pageIndex === pages.length - 1) {
     nextButton.style.display = "none"; // Esconde Próxima
-    finalButton.style.display = "inline-block"; // Mostra Final
+    finalPageButton.style.display = "inline-block"; // Mostra Final
   } else {
     nextButton.style.display = "inline-block";
-    finalButton.style.display = "none";
+    finalPageButton.style.display = "none";
   }
 }
-document.getElementById("finalButton").addEventListener("click", () => {
-  document.getElementById("book").style.display = "none";
-  document.getElementById("navigation").style.display = "none";
-  document.getElementById("finalText").style.display = "flex";
-  document.getElementById("letterContent").innerHTML = finalLetter;
-});
+function showFinal() {
+  book.style.display = "none";
+  navigation.style.display = "none";
+  finalText.style.display = "flex";
+  letterContent.innerHTML = finalLetter;
+}
 
 
 // Avança para a próxima página
@@ -173,10 +177,7 @@ function nextPage() {
     currentPage++;
     showPage(currentPage);
   } else if (currentPage === pages.length - 1) {
-    book.style.display = "none";
-    document.getElementById("navigation").style.display = "none";
-    finalText.style.display = "flex";
-    letterContent.innerHTML = finalLetter;
+    showFinal();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -197,10 +198,13 @@ function restartBook() {
   finalText.style.display = "none";
   welcome.style.display = "flex";
   book.style.display = "none";
-  document.getElementById("navigation").style.display = "flex";
+  navigation.style.display = "flex";
   nameInput.value = "";
   userName = "";
   currentPage = 0;
+  finalContent.style.display = "none";
+  finalMessageButton.style.display = "inline-flex";
+  particles.innerHTML = "";
 
   // Reseta a página para a inicial e atualiza os botões
   showPage(currentPage);
@@ -209,7 +213,6 @@ function restartBook() {
 
 // Gera as partículas animadas
 function generateParticles() {
-  const particles = document.getElementById("particles");
   const symbols = ["💜", "⭐", "🎶", "✨", "💖"];
 
   for (let i = 0; i < 40; i++) {
@@ -224,13 +227,12 @@ function generateParticles() {
 }
 
 // Event listeners
-document.getElementById("startBtn").addEventListener("click", startStory);
-document.querySelector(".next-button").addEventListener("click", nextPage);
-document.querySelector(".back-button").addEventListener("click", previousPage);
-document.querySelector(".restart-button").addEventListener("click", restart);
-
-// Botão para mostrar o conteúdo final
-document.getElementById("finalButton").addEventListener("click", () => {
-  document.getElementById("finalContent").style.display = "block";
-  document.getElementById("finalButton").style.display = "none";
+startButton.addEventListener("click", startStory);
+nextButton.addEventListener("click", nextPage);
+backButton.addEventListener("click", previousPage);
+finalPageButton.addEventListener("click", showFinal);
+document.querySelector(".restart-button").addEventListener("click", restartBook);
+finalMessageButton.addEventListener("click", () => {
+  finalContent.style.display = "block";
+  finalMessageButton.style.display = "none";
 });
